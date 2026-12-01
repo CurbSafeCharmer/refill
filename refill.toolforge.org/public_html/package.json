@@ -12,7 +12,7 @@
     "test:wdio": "wdio run wdio.conf.js"
   },
   "dependencies": {
-    "axios": "^0.31.0",
+    "axios": "^1.21.1",
     "banana-i18n": "^2.3.3",
     "core-js": "^3.30.2",
     "js-cookie": "^3.0.1",
