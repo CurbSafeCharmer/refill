@@ -23,9 +23,6 @@ Vue.material.registerTheme('default', {
 });
 */
 
-import VueResource from 'vue-resource';
-Vue.use(VueResource);
-
 // == I18N ==
 import Banana from 'banana-i18n';
 const banana = new Banana('en');
