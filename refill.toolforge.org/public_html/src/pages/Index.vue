@@ -92,7 +92,6 @@
 		</v-container>
 
 		<v-snackbar
-			ref="taskerror"
 			v-model="showError"
 		>
 			<span>{{ error }}</span>

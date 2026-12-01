@@ -9,6 +9,7 @@
 		"build": "npm run build:delete-dist-directory && cross-env NODE_ENV=production webpack --progress",
 		"dev": "cross-env NODE_ENV=development webpack serve --hot --port 8087",
 		"lint": "eslint src",
+		"lint:fix": "eslint src --fix",
 		"test": "wdio run wdio.conf.js"
 	},
 	"dependencies": {

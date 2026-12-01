@@ -19,7 +19,9 @@
 
 <script>
 export default {
-	props: [ 'errors' ],
+	props: {
+		errors: { type: [ Array, Object ], default: undefined }
+	},
 	data() {
 		return {
 			dialog: false,
@@ -27,6 +29,8 @@ export default {
 		};
 	},
 	methods: {
+		// Called by the parent through $refs
+		// eslint-disable-next-line vue/no-unused-properties
 		review( id ) {
 			this.id = id;
 			this.dialog = true;

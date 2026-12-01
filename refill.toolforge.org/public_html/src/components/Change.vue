@@ -14,7 +14,9 @@
 
 <script>
 export default {
-	props: [ 'change' ]
+	props: {
+		change: { type: Object, default: undefined }
+	}
 };
 </script>
 

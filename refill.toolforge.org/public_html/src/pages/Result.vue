@@ -16,19 +16,19 @@
 						indeterminate
 						color="primary"
 					/>
-					<v-icon v-else-if="state == 'PENDING'">
+					<v-icon v-else-if="state === 'PENDING'">
 						hourglass_empty
 					</v-icon>
-					<v-icon v-else-if="state == 'SUCCESS'" class="successful">
+					<v-icon v-else-if="state === 'SUCCESS'" class="successful">
 						done
 					</v-icon>
-					<v-icon v-else-if="state == 'FAILURE'" class="unsuccessful">
+					<v-icon v-else-if="state === 'FAILURE'" class="unsuccessful">
 						error
 					</v-icon>
-					<v-icon v-else-if="state == 'REVOKED'" class="unsuccessful">
+					<v-icon v-else-if="state === 'REVOKED'" class="unsuccessful">
 						cancel
 					</v-icon>
-					<v-icon v-else-if="state == 'BACKEND_ERROR'" class="unsuccessful">
+					<v-icon v-else-if="state === 'BACKEND_ERROR'" class="unsuccessful">
 						cloud_off
 					</v-icon>
 					<v-icon v-else>
@@ -37,7 +37,7 @@
 				</div>
 				<div v-if="loaded" class="progress-wrapper">
 					{{ msg( 'state-' + state ) }}
-					<div v-if="state != 'SUCCESS'" class="progress-description">
+					<div v-if="state !== 'SUCCESS'" class="progress-description">
 						{{ msg( 'state-' + state + '-description' ) }}
 					</div>
 				</div>
@@ -56,10 +56,11 @@
 				</v-card-text>
 			</v-card>
 
+			<!-- eslint-disable vue/no-v-html -->
 			<div
 				v-if="origWikicode && wikicode"
-				ref="diff"
 				v-html="diff" />
+			<!-- eslint-enable vue/no-v-html -->
 			<v-textarea
 				id="result-wikicode"
 				v-model="wikicode"
@@ -213,7 +214,6 @@ export default {
 			this.loaded = false;
 			this.taskId = this.$route.params.taskId;
 			this.taskName = this.$route.params.taskName;
-			this.origWikitext = '';
 
 			// Stream status with Oboe.js
 			oboe( {
@@ -283,7 +283,7 @@ export default {
 					this.summary = this.msg( 'summary', fillCount, 0, 'reFill 2' );
 				} )
 				.done( () => {
-					if ( this.state == 'PROGRESS' ) {
+					if ( this.state === 'PROGRESS' ) {
 						console.log( 'Not done yet - Initiating another request' );
 						this.fetchData();
 					}
@@ -317,62 +317,62 @@ export default {
 
 <style lang="scss" scoped>
 .md-input-container textarea {
-  transition: all 0s;
-  font-family: monospace !important;
-  min-height: 400px;
-  overflow: scroll !important;
+	transition: all 0s;
+	font-family: monospace !important;
+	min-height: 400px;
+	overflow: scroll !important;
 }
 .icon-wrapper {
-  position: relative;
-  display: inline-block;
-  padding: 0;
-  width: 50px;
-  height: 50px;
-  line-height: 50px;
-  vertical-align: top;
+	position: relative;
+	display: inline-block;
+	padding: 0;
+	width: 50px;
+	height: 50px;
+	line-height: 50px;
+	vertical-align: top;
 
-  .icon {
-    position: absolute;
-    font-size: 50px;
-    line-height: 50px;
-  }
-  .successful {
-    color: green;
-  }
-  .unsuccessful {
-    color: red;
-  }
+	.icon {
+		position: absolute;
+		font-size: 50px;
+		line-height: 50px;
+	}
+	.successful {
+		color: green;
+	}
+	.unsuccessful {
+		color: red;
+	}
 }
 .progress-wrapper {
-  position: relative;
-  display: inline-block;
-  font-size: 20px;
-  line-height: 50px;
-  vertical-align: top;
+	position: relative;
+	display: inline-block;
+	font-size: 20px;
+	line-height: 50px;
+	vertical-align: top;
 }
 .progress-description {
-  font-size: 15px;
+	font-size: 15px;
 }
 .fake-editform {
-  display: none;
+	display: none;
 }
 .action-card {
-  padding-left: 8px;
-  .tip {
-    margin-right: 8px;
-  }
-  ul {
-    padding-left: 24px;
-    margin-top: 4px;
-  }
+	padding-left: 8px;
+	.tip {
+		margin-right: 8px;
+	}
+	ul {
+		padding-left: 24px;
+		margin-top: 4px;
+	}
 }
 </style>
 
 <style lang="scss">
 /* Materialize */
 .wikEdDiffFragment {
-  box-shadow: 0 1px 5px rgba(0,0,0,.2), 0 2px 2px rgba(0,0,0,.14), 0 3px 1px -2px rgba(0,0,0,.12) !important;
-  border-radius: 2px !important;
-  border: none !important;
+	box-shadow: 0 1px 5px rgba(0,0,0,.2), 0 2px 2px rgba(0,0,0,.14), 0 3px 1px -2px rgba(0,0,0,.12) !important;
+	border-radius: 2px !important;
+	border: none !important;
 }
 </style>

@@ -29,22 +29,20 @@ export default {
 	components: {
 		Change
 	},
-	props: [ 'changes', 'taskName', 'taskId' ],
+	props: {
+		changes: { type: [ Array, Object ], default: undefined },
+		taskName: { type: String, default: undefined },
+		taskId: { type: String, default: undefined }
+	},
 	data() {
 		return {
 			dialog: false,
-			id: false,
-
-			link: 'na',
-			deadLink: 'error',
-			originalUrl: '',
-
-			wikicode: 'na',
-			typeCorrect: null,
-			correctTemplate: ''
+			id: false
 		};
 	},
 	methods: {
+		// Called by the parent through $refs
+		// eslint-disable-next-line vue/no-unused-properties
 		review( id ) {
 			this.id = id;
 			this.dialog = true;

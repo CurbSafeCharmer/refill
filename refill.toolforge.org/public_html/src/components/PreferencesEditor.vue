@@ -61,6 +61,8 @@ export default {
 		};
 	},
 	methods: {
+		// Called by the parent through $refs
+		// eslint-disable-next-line vue/no-unused-properties
 		show() {
 			this.dialog = true;
 			this.loadPreferences();
