@@ -80,8 +80,6 @@ webservice restart
 		* vue - The frontend UI framework.
 		* vuetify - Vue component library providing the Material Design UI.
 	* devDependencies
-		* @babel/core - Babel compiler core, required as a peer by the preset below.
-		* @babel/preset-env - Babel preset that transpiles modern JavaScript for target browsers.
 		* @eslint/js - ESLint's recommended rule set, used by `eslint.config.js`.
 		* @wdio/cli - WebdriverIO command line runner for Selenium-style tests.
 		* @wdio/local-runner - Runs WebdriverIO tests in local processes.
@@ -99,7 +97,6 @@ webservice restart
 		* style-loader - Injects CSS into the page at runtime.
 		* vue-eslint-parser - Lets ESLint parse `.vue` files, required as a peer by eslint-plugin-vue.
 		* vue-loader - Webpack loader for Vue single-file components.
-		* wait-on - Waits for the dev server to be ready before tests run.
 		* webdriverio - Browser automation library used by the tests.
 		* webpack-cli - Command line interface for webpack.
 		* webpack-dev-server - Hot-reloading development server.
