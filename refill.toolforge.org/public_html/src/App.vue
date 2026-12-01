@@ -1,7 +1,7 @@
 <template>
   <div id="app">
     <v-app>
-      <v-toolbar color="primary" elevation="4">
+      <v-toolbar id="app-header" color="primary" elevation="4">
         <v-toolbar-title><a :href="$config.publicPath">{{ msg('appname') }}</a></v-toolbar-title>
         <v-spacer></v-spacer>
 

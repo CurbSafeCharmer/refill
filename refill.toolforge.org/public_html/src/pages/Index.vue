@@ -3,7 +3,7 @@
     <v-container fluid class="mcontainer">
       <v-row>
         <v-col cols="12">
-          <h1>{{ msg('appname') }}</h1>
+          <h1 id="page-title">{{ msg('appname') }}</h1>
           <h2 class="tagline">{{ msg('tagline') }}</h2>
         </v-col>
       </v-row>
@@ -128,6 +128,12 @@ export default {
 <style lang="scss" scoped>
 .mcontainer {
   margin-top: -20%;
+}
+// Don't pull the content up under the fixed-height header when the window is small
+@media (max-width: 959px), (max-height: 800px) {
+  .mcontainer {
+    margin-top: 0;
+  }
 }
 .tagline {
   font-weight: normal;
