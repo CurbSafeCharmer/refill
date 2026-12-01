@@ -1,20 +1,20 @@
 <template>
-  <v-row>
-    <v-col cols="5">
-      <span class="wikicode">{{ change.old }}</span>
-    </v-col>
-    <v-col cols="2">
-      <span class="arrow">➡</span>
-    </v-col>
-    <v-col cols="5">
-      <span class="wikicode">{{ change.new }}</span>
-    </v-col>
-  </v-row>
+	<v-row>
+		<v-col cols="5">
+			<span class="wikicode">{{ change.old }}</span>
+		</v-col>
+		<v-col cols="2">
+			<span class="arrow">➡</span>
+		</v-col>
+		<v-col cols="5">
+			<span class="wikicode">{{ change.new }}</span>
+		</v-col>
+	</v-row>
 </template>
 
 <script>
 export default {
-  props: ['change'],
+	props: [ 'change' ]
 };
 </script>
 

@@ -2,7 +2,7 @@ const wikimedia = require( 'eslint-config-wikimedia/flat' );
 
 module.exports = [
 	{
-		ignores: [ 'libs/wdiff.js' ]
+		ignores: [ 'libs/wdiff.js', 'package-lock.json' ]
 	},
 	...wikimedia( 'client' ),
 	{
