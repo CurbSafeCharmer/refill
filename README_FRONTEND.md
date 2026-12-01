@@ -65,6 +65,41 @@ become refill
 webservice restart
 ```
 
-### Third party libraries
+### Dependencies
 
-* [wikEd diff](https://en.wikipedia.org/wiki/User:Cacycle/diff) - Last updated upstream in 2014. ReFill's copy is lightly modified.
+* package.json
+	* dependencies
+		* axios - HTTP client used to call the reFill API.
+		* banana-i18n - Message localization library for the interface strings.
+		* core-js - Polyfills for newer JavaScript features.
+		* js-cookie - Simple cookie reading/writing helper.
+		* localforage - Async browser storage (IndexedDB) wrapper, used for saved preferences.
+		* oboe - Streaming JSON parser for incremental API responses.
+		* urijs - URI parsing and manipulation library.
+		* vue-loader - Webpack loader for Vue single-file components.
+		* vue-router - Client-side page routing for Vue.
+		* vue - The frontend UI framework.
+		* vuetify - Vue component library providing the Material Design UI.
+	* devDependencies
+		* @babel/preset-env - Babel preset that transpiles modern JavaScript for target browsers.
+		* @wdio/cli - WebdriverIO command line runner for Selenium-style tests.
+		* @wdio/devtools-service - WebdriverIO service for browser DevTools features.
+		* @wdio/local-runner - Runs WebdriverIO tests in local processes.
+		* @wdio/mocha-framework - Mocha test framework adapter for WebdriverIO.
+		* @wdio/spec-reporter - Prints readable test results in the terminal.
+		* cross-env - Sets environment variables consistently across operating systems.
+		* css-loader - Webpack loader that resolves CSS imports.
+		* eslint-plugin-vue - ESLint rules for Vue files.
+		* eslint - JavaScript linter run by `npm test`.
+		* expect-webdriverio - Assertion helpers for WebdriverIO tests.
+		* html-webpack-plugin - Generates the HTML entry page during the build.
+		* sass-loader - Webpack loader for Sass/SCSS files.
+		* sass - Sass compiler.
+		* style-loader - Injects CSS into the page at runtime.
+		* wait-on - Waits for the dev server to be ready before tests run.
+		* webdriverio - Browser automation library used by the tests.
+		* webpack-cli - Command line interface for webpack.
+		* webpack-dev-server - Hot-reloading development server.
+		* webpack - Module bundler for the frontend.
+* /libs/*
+	* [wikEd diff](https://en.wikipedia.org/wiki/User:Cacycle/diff) - Last updated upstream in 2014. ReFill's copy is lightly modified.
