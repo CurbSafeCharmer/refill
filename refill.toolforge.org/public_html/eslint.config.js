@@ -1,20 +1,14 @@
-const js = require('@eslint/js');
-const globals = require('globals');
-const pluginVue = require('eslint-plugin-vue');
+const wikimedia = require( 'eslint-config-wikimedia/flat' );
 
 module.exports = [
-  js.configs.recommended,
-  ...pluginVue.configs['flat/essential'],
-  {
-    files: ['**/*.{js,vue}'],
-    languageOptions: {
-      ecmaVersion: 'latest',
-      sourceType: 'module',
-      globals: globals.browser,
-    },
-    rules: {
-      'no-undef': 'off',
-      'vue/multi-word-component-names': 'off',
-    },
-  },
+	{
+		ignores: [ 'libs/wdiff.js' ]
+	},
+	...wikimedia( 'client' ),
+	{
+		rules: {
+			'no-undef': 'off',
+			'vue/multi-word-component-names': 'off'
+		}
+	}
 ];

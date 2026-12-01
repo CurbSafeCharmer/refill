@@ -22,5 +22,5 @@ jobs:
       working-directory: ./refill.toolforge.org/public_html
       run: |
         npm ci
-        npm test
+        npm run lint
         npm run build

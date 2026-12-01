@@ -32,4 +32,4 @@ jobs:
 
       - name: Run WebdriverIO tests
         working-directory: refill.toolforge.org/public_html
-        run: npx wdio run wdio.conf.js
+        run: npm test

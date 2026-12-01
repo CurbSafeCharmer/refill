@@ -80,22 +80,18 @@ webservice restart
 		* vue - The frontend UI framework.
 		* vuetify - Vue component library providing the Material Design UI.
 	* devDependencies
-		* @eslint/js - ESLint's recommended rule set, used by `eslint.config.js`.
 		* @wdio/cli - WebdriverIO command line runner for Selenium-style tests.
 		* @wdio/local-runner - Runs WebdriverIO tests in local processes.
 		* @wdio/mocha-framework - Mocha test framework adapter for WebdriverIO.
 		* @wdio/spec-reporter - Prints readable test results in the terminal.
 		* cross-env - Sets environment variables consistently across operating systems.
 		* css-loader - Webpack loader that resolves CSS imports.
-		* eslint-plugin-vue - ESLint rules for Vue files.
-		* eslint - JavaScript linter run by `npm test`.
+		* eslint-config-wikimedia - Wikimedia's shared ESLint rules; also brings in ESLint and the Vue plugin, and is run by `npm run lint`.
 		* expect-webdriverio - Assertion helpers for WebdriverIO tests.
-		* globals - Lists of global variable names, used to configure ESLint for the browser.
 		* html-webpack-plugin - Generates the HTML entry page during the build.
 		* sass-loader - Webpack loader for Sass/SCSS files.
 		* sass - Sass compiler.
 		* style-loader - Injects CSS into the page at runtime.
-		* vue-eslint-parser - Lets ESLint parse `.vue` files, required as a peer by eslint-plugin-vue.
 		* vue-loader - Webpack loader for Vue single-file components.
 		* webdriverio - Browser automation library used by the tests.
 		* webpack-cli - Command line interface for webpack.
