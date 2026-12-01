@@ -3,7 +3,7 @@
     v-model="dialog"
     width="800px"
   >
-    <v-card v-if="dialog">
+    <v-card v-if="dialog" id="error-details">
       <v-toolbar color="primary">
         <v-toolbar-title>{{ msg('error-details') }}</v-toolbar-title>
       </v-toolbar>
