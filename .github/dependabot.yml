@@ -7,16 +7,19 @@ version: 2
 updates:
   - package-ecosystem: "pip" # See documentation for possible values
     directory: "/backend" # Location of package manifests
+    open-pull-requests-limit: 0
     schedule:
       interval: "daily"
 
   - package-ecosystem: "npm"
     directory: "/web"
+    open-pull-requests-limit: 0
     schedule:
       interval: "daily"
  
   - package-ecosystem: "composer" # See documentation for possible values
     directory: "/" # Location of package manifests
+    open-pull-requests-limit: 0
     schedule:
       interval: "daily"
     target-branch: "labs-stable"
