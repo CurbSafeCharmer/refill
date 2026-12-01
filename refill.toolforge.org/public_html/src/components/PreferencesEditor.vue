@@ -32,8 +32,10 @@
 import { toRaw } from 'vue';
 import Store from '../Store';
 
+// Mirrors the defaults in the API's preferencesModel
 const DefaultPreferences = {
-  dateFormat: {},
+  dateFormat: { en: 'mdy' },
+  addAccessDates: false,
 };
 
 export default {
@@ -58,7 +60,9 @@ export default {
     async loadPreferences() {
       this.loading = true;
       const preferences = await Store.getItem('userpref');
-      this.preferences = preferences ? Object.assign(DefaultPreferences, preferences) : DefaultPreferences;
+      const defaults = structuredClone(DefaultPreferences);
+      this.preferences = Object.assign(defaults, preferences);
+      this.preferences.dateFormat = Object.assign({}, DefaultPreferences.dateFormat, this.preferences.dateFormat);
       this.loading = false;
     },
     async savePreferences() {
