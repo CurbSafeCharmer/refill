@@ -42,7 +42,7 @@ describe('Results page with a citation that was expanded (green pencil icon)', (
 	it('shows success message', async () => {
 		const progress = await $('.progress-wrapper');
 		await progress.waitForExist();
-		await expect(progress).toHaveTextContaining('Success');
+		await expect(progress).toHaveText(expect.stringContaining('Success'));
 	});
 
 	it('produces a diff with WikEdDiff', async () => {
@@ -55,7 +55,7 @@ describe('Results page with a citation that was expanded (green pencil icon)', (
 		$('#show-task-info-btn').click();
 		const targetUrl = await $('#target-url');
 		await targetUrl.waitForExist();
-		await expect(targetUrl).toHaveTextContaining('http');
+		await expect(targetUrl).toHaveText(expect.stringContaining('http'));
 	});
 
 	it('clicking the pencil icon opens ChangeDetails.vue modal', async () => {

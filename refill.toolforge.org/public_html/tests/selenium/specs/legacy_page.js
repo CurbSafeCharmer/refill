@@ -10,12 +10,12 @@ describe('Legacy page', () => {
 		// wait for the progress wrapper to contain Success
 		const progress = await $('.progress-wrapper');
 		await progress.waitForExist();
-		await expect(progress).toHaveTextContaining('Success');
+		await expect(progress).toHaveText(expect.stringContaining('Success'));
 
 		// assert that enwiki's Main Page wikitext was read correctly
 		const resultWrapper = await $('[name="wpTextbox1"');
 		await resultWrapper.waitForExist();
-		await expect(resultWrapper).toHaveValueContaining('Main page of the English Wikipedia');
+		await expect(resultWrapper).toHaveValue(expect.stringContaining('Main page of the English Wikipedia'));
 	});
 
 	it('no Webpack runtime errors', async () => {

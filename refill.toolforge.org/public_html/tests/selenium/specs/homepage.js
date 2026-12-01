@@ -4,7 +4,7 @@ describe('Homepage', () => {
 		await browser.url('/?_=' + Date.now());
 		const tagline = await $('h2.tagline');
 		await tagline.waitForExist();
-		await expect(tagline).toHaveTextContaining('Expand bare references with ease');
+		await expect(tagline).toHaveText(expect.stringContaining('Expand bare references with ease'));
 	});
 
 	it('loads the Vue app in Spanish', async () => {
@@ -12,7 +12,7 @@ describe('Homepage', () => {
 		await browser.url('/?_=' + Date.now());
 		const tagline = await $('h2.tagline');
 		await tagline.waitForExist();
-		await expect(tagline).toHaveTextContaining('Ampliar las referencias sencillas con facilidad');
+		await expect(tagline).toHaveText(expect.stringContaining('Ampliar las referencias sencillas con facilidad'));
 	});
 
 	it('no Webpack runtime errors', async () => {

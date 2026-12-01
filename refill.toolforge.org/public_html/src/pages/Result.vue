@@ -68,7 +68,7 @@
       </v-card>
     </div>
     <form class="fake-editform" ref="form" name="editform" method="post" v-bind:action="wikiAction" target="_blank">
-      <textarea id="wpTextbox1" type="hidden" name="wpTextbox1">{{ wikicode }}</textarea>
+      <textarea id="wpTextbox1" type="hidden" name="wpTextbox1" v-bind:value="wikicode"></textarea>
       <input type="hidden" name="wpAutoSummary" value="fakehash">
       <input type="hidden" name="wpSummary" v-bind:value="summary">
       <input type="hidden" name="wpStarttime" v-bind:value="startTime">
@@ -165,7 +165,7 @@ export default {
         this.task = node;
         this.state = this.task.state;
         switch (this.state) {
-          case 'PROGRESS':
+          case 'PROGRESS': {
             // Show progress for the whole task and the current step
             let stepPercentage = get(this.task.info.transforms,
               [this.task.info.overall.currentTransform, 'percentage']
@@ -177,6 +177,7 @@ export default {
             this.percentage = this.task.info.overall.percentage;
             this.running = true;
             break;
+          }
           case 'SUCCESS':
             this.percentage = 1;
             this.stepPercentage = 1;
@@ -222,7 +223,7 @@ export default {
         let fillCount = get(this.task, 'info.transforms.FillRef.metadata.count', 0);
         this.summary = this.msg('summary', fillCount, 0, 'reFill 2');
       })
-      .done((json) => {
+      .done(() => {
         if (this.state == 'PROGRESS') {
           console.log('Not done yet - Initiating another request');
           this.fetchData();
