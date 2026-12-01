@@ -1,6 +1,7 @@
 const path = require('path');
 const webpack = require('webpack');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
+// Newer webpack versions warn about vue-loader 15's non-module style imports.
 const VueLoaderPlugin = require('vue-loader/lib/plugin');
 const config = require(`./config.${process.env.NODE_ENV}.js`);
 
@@ -13,8 +14,8 @@ module.exports = {
   output: {
     path: path.resolve(__dirname, './dist'),
     publicPath: config.publicPath,
-    filename: '[name].[hash].js',
-    assetModuleFilename: '[name].[hash][ext]',
+    filename: '[name].[fullhash].js',
+    assetModuleFilename: '[name].[contenthash][ext]',
   },
   resolve: {
     extensions: ['.js', '.vue'],
