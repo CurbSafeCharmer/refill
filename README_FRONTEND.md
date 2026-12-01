@@ -13,6 +13,7 @@ The entire website uses a URL rewrite rule in a .lighttpd.conf config file to re
 ### How to get it running on localhost
 
 ```
+nvm use 20
 cd refill.toolforge.org/public_html
 npm install
 npm run dev
