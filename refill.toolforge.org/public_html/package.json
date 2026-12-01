@@ -8,8 +8,9 @@
 		"build:delete-dist-directory": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\"",
 		"build": "npm run build:delete-dist-directory && cross-env NODE_ENV=production webpack --progress",
 		"dev": "cross-env NODE_ENV=development webpack serve --hot --port 8087",
-		"lint": "eslint src",
-		"lint:fix": "eslint src --fix",
+		"lint": "eslint src scripts",
+		"lint:fix": "eslint src scripts --fix",
+		"deploy": "node scripts/deploy.js",
 		"test": "wdio run wdio.conf.js"
 	},
 	"dependencies": {

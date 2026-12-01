@@ -25,6 +25,17 @@ You will need to cancel (Ctrl-C) and then re-run `npm run dev` when modifying ce
 
 ### How to deploy
 
+Make sure you've created a /refill.toolforge.org/public_html/scripts/credentials.txt file. Look at credentials.example.txt for the format. Then...
+
+```
+cd refill.toolforge.org/public_html
+npm run deploy
+```
+
+You may need to hard refresh your browser (Ctrl+F5) when visiting the front end right after a deploy.
+
+#### Or do it manually...
+
 Locally...
 
 ```
@@ -38,10 +49,6 @@ Then...
 - log into ToolForge
 - delete all the files in the /public_html/ directory
 - copy paste the contents of your local /dist/ directory into the /public_html/ directory
-
-You may need to hard refresh your browser (Ctrl+F5) when visiting the front end right after a deploy.
-
-There are efforts to write a deploy.sh script at [T422570: create a deploy.sh script for the front end](https://phabricator.wikimedia.org/T422570).
 
 ### How to set up ToolForge from scratch
 
