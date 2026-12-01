@@ -47,7 +47,7 @@
         <v-card-actions>
           <span class="tip">{{ msg('chancetoreview') }}</span>
           <v-spacer></v-spacer>
-          <v-btn color="#4169E1" variant="flat" rounded="lg" @click="savePage" :disabled="!wikiAction">{{ msg('previewandsave') }}</v-btn>
+          <v-btn id="preview-and-save-btn" color="#4169E1" variant="flat" rounded="lg" @click="savePage" :disabled="!wikiAction">{{ msg('previewandsave') }}</v-btn>
           <v-btn icon @click="showTaskInfo = !showTaskInfo" id="show-task-info-btn">
             <v-icon>keyboard_arrow_down</v-icon>
           </v-btn>
@@ -68,7 +68,7 @@
       </v-card>
     </div>
     <form class="fake-editform" ref="form" name="editform" method="post" v-bind:action="wikiAction" target="_blank">
-      <textarea type="hidden" name="wpTextbox1">{{ wikicode }}</textarea>
+      <textarea id="wpTextbox1" type="hidden" name="wpTextbox1">{{ wikicode }}</textarea>
       <input type="hidden" name="wpAutoSummary" value="fakehash">
       <input type="hidden" name="wpSummary" v-bind:value="summary">
       <input type="hidden" name="wpStarttime" v-bind:value="startTime">

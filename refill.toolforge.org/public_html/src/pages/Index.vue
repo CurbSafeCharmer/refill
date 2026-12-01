@@ -14,6 +14,7 @@
             <v-card-text>
               <div class="wikipage-form">
                 <v-text-field
+                  id="page-input"
                   v-model="page"
                   class="page"
                   variant="underlined"
@@ -22,12 +23,14 @@
                   :label="msg('fixwikipage-page')"
                 ></v-text-field>
                 <v-text-field
+                  id="code-input"
                   v-model="code"
                   class="code"
                   variant="underlined"
                   :label="msg('fixwikipage-code')"
                 ></v-text-field>
                 <v-text-field
+                  id="fam-input"
                   v-model="fam"
                   class="fam"
                   variant="underlined"

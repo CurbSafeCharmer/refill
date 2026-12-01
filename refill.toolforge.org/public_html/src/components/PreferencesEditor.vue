@@ -9,10 +9,12 @@
       </v-toolbar>
       <v-card-text v-if="!loading"> 
         <v-checkbox
+          id="add-access-dates-checkbox"
           :label="msg('preferences-addAccessDates')"
           v-model="preferences.addAccessDates"
         ></v-checkbox>
         <v-select
+          id="date-format-en-select"
           :label="msg('preferences-dateFormatEn')"
           :items="enDateFormats"
           variant="underlined"

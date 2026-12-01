@@ -6,13 +6,13 @@
         <v-spacer></v-spacer>
 
         <div class="hidden-sm-and-down">
-          <v-btn icon href="https://en.wikipedia.org/wiki/Wikipedia:ReFill">
+          <v-btn id="help-btn" icon href="https://en.wikipedia.org/wiki/Wikipedia:ReFill">
             <v-icon>help</v-icon>
           </v-btn>
-          <v-btn icon href="https://en.wikipedia.org/wiki/Wikipedia_talk:ReFill">
+          <v-btn id="bug-report-btn" icon href="https://en.wikipedia.org/wiki/Wikipedia_talk:ReFill">
             <v-icon>bug_report</v-icon>
           </v-btn>
-          <v-btn icon href="https://github.com/curbsafecharmer/refill">
+          <v-btn id="source-code-btn" icon href="https://github.com/curbsafecharmer/refill">
             <v-icon>code</v-icon>
           </v-btn>
         </div>
