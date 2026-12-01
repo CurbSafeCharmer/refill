@@ -12,15 +12,24 @@ The Python webservice image uses /www/python/src/app.py as the web entry point, 
 
 ### How to get it running on localhost
 
-TODO
+TODO - probably need to ask AI to set up Docker for this repo so we can pin it to a specific Python version
 
 ### How to deploy
 
-TODO
+TODO - probably need to do the python equivalent of `npm install` and `npm build`
 
 ### How to set up ToolForge from scratch again
 
-TODO
+- Copy over the folder structure and settings files located in this repo's /refill-api.toolforge.org/ directory.
+- Follow the "How to deploy" directions above.
+- SSH into ToolForge and run the following commands to start the webserver:
+
+```
+ssh login.toolforge.org
+become refill-api
+webservice python3.7 start
+./restart.sh
+```
 
 ### How to restart if it gets stuck
 
@@ -29,11 +38,4 @@ ssh login.toolforge.org
 become refill-api
 webservice restart
 ./restart.sh
-```
-
-If that doesn't work, also try...
-
-```
-kubectl delete -f worker-deployment.yml
-kubectl apply -f worker-deployment.yml
 ```
