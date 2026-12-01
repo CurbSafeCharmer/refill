@@ -1,5 +1,5 @@
 <template>
-  <v-flex md8 offset-md2 lg6 offset-lg3 align-self-start>
+  <v-col id="main-content" lg="8" offset-lg="2" xl="6" offset-xl="3" align-self="start">
     <h1>{{ msg('result') }}</h1>
 
     <v-card class="progress-card">
@@ -22,7 +22,7 @@
           <div v-if="state != 'SUCCESS'" class="progress-description">{{ msg('state-' + state + '-description') }}</div>
         </div>
       </v-card-text>
-      <v-progress-linear v-if="loaded" v-model="progressBar" class="mt-0"></v-progress-linear>
+      <v-progress-linear v-if="loaded" v-model="progressBar" color="primary" class="mt-0"></v-progress-linear>
     </v-card>
 
     <div v-if="loaded">
@@ -37,7 +37,7 @@
       <v-textarea
         id="result-wikicode"
         v-model="wikicode"
-        outline
+        variant="underlined"
       ></v-textarea>
 
       <ChangeDetails ref="changeDialog" :changes="changes" :taskName="taskName" :taskId="taskId"/>
@@ -47,7 +47,7 @@
         <v-card-actions>
           <span class="tip">{{ msg('chancetoreview') }}</span>
           <v-spacer></v-spacer>
-          <v-btn color="primary" @click.native="savePage" :disabled="!wikiAction">{{ msg('previewandsave') }}</v-btn>
+          <v-btn color="#4169E1" variant="flat" rounded="lg" @click="savePage" :disabled="!wikiAction">{{ msg('previewandsave') }}</v-btn>
           <v-btn icon @click="showTaskInfo = !showTaskInfo" id="show-task-info-btn">
             <v-icon>keyboard_arrow_down</v-icon>
           </v-btn>
@@ -77,9 +77,9 @@
       <input type="hidden" name="wpWatchthis" value="n">
       <input type="hidden" name="wpUltimateParam" value="1">
     </form>
-    </div>
-  </v-flex>
+  </v-col>
 </template>
+
 <script>
 import oboe from 'oboe';
 //import get from 'lodash/get';
@@ -240,6 +240,7 @@ export default {
   }
 }
 </script>
+
 <style lang="scss" scoped>
 .md-input-container textarea {
   transition: all 0s;
@@ -285,6 +286,10 @@ export default {
   padding-left: 8px;
   .tip {
     margin-right: 8px;
+  }
+  ul {
+    padding-left: 24px;
+    margin-top: 4px;
   }
 }
 </style>

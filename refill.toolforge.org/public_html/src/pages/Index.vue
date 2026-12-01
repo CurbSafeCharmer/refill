@@ -1,21 +1,22 @@
 <template>
-  <v-flex md8 offset-md2 lg6 offset-lg3>
-    <v-container fluid grid-list-lg class="mcontainer">
-      <v-layout row wrap>
-        <v-flex xs12>
+  <v-col id="main-content" lg="8" offset-lg="2" xl="6" offset-xl="3">
+    <v-container fluid class="mcontainer">
+      <v-row>
+        <v-col cols="12">
           <h1>{{ msg('appname') }}</h1>
           <h2 class="tagline">{{ msg('tagline') }}</h2>
-        </v-flex>
-      </v-layout>
+        </v-col>
+      </v-row>
 
-      <v-layout row wrap>
-        <v-flex xs12>
+      <v-row>
+        <v-col cols="12">
           <v-card>
             <v-card-text>
               <div class="wikipage-form">
                 <v-text-field
                   v-model="page"
                   class="page"
+                  variant="underlined"
                   placeholder=""
                   @keyup.enter="fixWikipage"
                   :label="msg('fixwikipage-page')"
@@ -23,15 +24,17 @@
                 <v-text-field
                   v-model="code"
                   class="code"
+                  variant="underlined"
                   :label="msg('fixwikipage-code')"
                 ></v-text-field>
                 <v-text-field
                   v-model="fam"
                   class="fam"
+                  variant="underlined"
                   :label="msg('fixwikipage-fam')"
                 ></v-text-field>
 
-                <v-btn id="submit-btn" large text outlined color="primary" icon @click="fixWikipage">
+                <v-btn id="submit-btn" size="large" variant="outlined" color="primary" icon @click="fixWikipage">
                   <v-icon>arrow_forward</v-icon>
                 </v-btn>
               </div>
@@ -40,6 +43,7 @@
                   <v-textarea
                     id="wikicode-textarea"
                     v-model="wikicode"
+                    variant="underlined"
                     :label="msg('fixwikicode-wikicode')"
                     @focus="onWikicodeFocus"
                   ></v-textarea>
@@ -47,16 +51,16 @@
               </v-slide-y-transition>
             </v-card-text>
           </v-card>
-          <v-btn id="toggle-wikicode" text @click="useCustomWikicode = !useCustomWikicode">
-            <v-icon left>{{ useCustomWikicode ? 'remove' : 'add' }}</v-icon>
+          <v-btn id="toggle-wikicode" variant="text" @click="useCustomWikicode = !useCustomWikicode">
+            <v-icon start>{{ useCustomWikicode ? 'remove' : 'add' }}</v-icon>
             {{ msg('wikicode-toggle') }}
           </v-btn>
-          <v-btn text @click="$refs.preferences.show()">
-            <v-icon left>settings</v-icon>
+          <v-btn id="preferences-btn" variant="text" @click="$refs.preferences.show()">
+            <v-icon start>settings</v-icon>
             {{ msg('preferences-button') }}
           </v-btn>
-        </v-flex>
-      </v-layout>
+        </v-col>
+      </v-row>
     </v-container>
 
     <v-snackbar
@@ -66,8 +70,9 @@
       <span>{{ error }}</span>
     </v-snackbar>
     <PreferencesEditor ref="preferences"/>
-  </v-flex>
+  </v-col>
 </template>
+
 <script>
 import Utils from '../Utils';
 import PreferencesEditor from '../components/PreferencesEditor';
@@ -116,6 +121,7 @@ export default {
   }
 }
 </script>
+
 <style lang="scss" scoped>
 .mcontainer {
   margin-top: -20%;

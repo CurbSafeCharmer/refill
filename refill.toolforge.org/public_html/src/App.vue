@@ -1,11 +1,11 @@
 <template>
   <div id="app">
     <v-app>
-      <v-toolbar color="primary" dark>
+      <v-toolbar color="primary" elevation="4">
         <v-toolbar-title><a :href="$config.publicPath">{{ msg('appname') }}</a></v-toolbar-title>
         <v-spacer></v-spacer>
 
-        <v-toolbar-items class="hidden-sm-and-down">
+        <div class="hidden-sm-and-down">
           <v-btn icon href="https://en.wikipedia.org/wiki/Wikipedia:ReFill">
             <v-icon>help</v-icon>
           </v-btn>
@@ -15,14 +15,20 @@
           <v-btn icon href="https://github.com/curbsafecharmer/refill">
             <v-icon>code</v-icon>
           </v-btn>
-        </v-toolbar-items>
+        </div>
       </v-toolbar>
 
-      <v-container fluid fill-height>
-        <transition name="slide">
-          <router-view></router-view>
-        </transition>
-      </v-container>
+      <v-main>
+        <v-container fluid class="d-flex">
+          <v-row align="center">
+            <router-view v-slot="{ Component }">
+              <transition name="slide">
+                <component :is="Component" />
+              </transition>
+            </router-view>
+          </v-row>
+        </v-container>
+      </v-main>
     </v-app>
   </div>
 </template>
@@ -42,7 +48,19 @@ export default {
   color: inherit !important;
   text-decoration: none !important;
 }
-.v-toolbar__title a {
+.v-main {
+  display: flex;
+}
+h1, h2 {
+  margin: 0;
+}
+.v-card-text {
+  color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+}
+.v-card-text .v-field {
+  color: rgba(var(--v-theme-on-surface), var(--v-high-emphasis-opacity));
+}
+.v-toolbar-title a {
   color: white !important;
   text-decoration: none !important;
 }

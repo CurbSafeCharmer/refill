@@ -1,8 +1,7 @@
 const path = require('path');
 const webpack = require('webpack');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
-// Newer webpack versions warn about vue-loader 15's non-module style imports.
-const VueLoaderPlugin = require('vue-loader/lib/plugin');
+const { VueLoaderPlugin } = require('vue-loader');
 const config = require(`./config.${process.env.NODE_ENV}.js`);
 
 module.exports = {
@@ -24,7 +23,6 @@ module.exports = {
       'libs',
     ],
     alias: {
-      'vue$': 'vue/dist/vue.esm.js',
       'messages': path.resolve(__dirname, '../../messages'),
     },
   },
@@ -51,37 +49,6 @@ module.exports = {
       {
         test: /\.vue$/,
         loader: 'vue-loader',
-        options: {
-          loaders: {
-            // Since sass-loader (weirdly) has SCSS as its default parse mode, we map
-            // the "scss" and "sass" values for the lang attribute to the right configs here.
-            // other preprocessors should work out of the box, no loader config like this necessary.
-            scss: [
-              'vue-style-loader',
-              'css-loader',
-              {
-                loader: 'sass-loader',
-                options: {
-                  implementation: require('sass'),
-                  api: 'modern',
-                },
-              },
-            ],
-            sass: [
-              'vue-style-loader',
-              'css-loader',
-              {
-                loader: 'sass-loader',
-                options: {
-                  implementation: require('sass'),
-                  api: 'modern',
-                  sassOptions: { indentedSyntax: true },
-                },
-              },
-            ],
-          },
-          // other vue-loader options go here
-        },
       },
       {
         test: /\.(png|jpe?g|gif|svg|eot|woff2|woff|ttf)$/,
@@ -109,6 +76,9 @@ module.exports = {
     new VueLoaderPlugin(),
     new webpack.DefinePlugin({
       'staticConfig': JSON.stringify(config),
+      __VUE_OPTIONS_API__: true,
+      __VUE_PROD_DEVTOOLS__: false,
+      __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: false,
     }),
   ],
   optimization: {},

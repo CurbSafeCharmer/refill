@@ -1,27 +1,45 @@
 import "core-js/stable";
 
-import Vue from 'vue';
+import { createApp } from 'vue';
+const app = createApp(App);
 
 // == Configurations ==
-import VueConfig from 'vue-config';
-Vue.use(VueConfig, staticConfig);
+app.config.globalProperties.$config = staticConfig;
 
 // == Imports ==
-import VueRouter from 'vue-router';
-Vue.use(VueRouter);
+import { createRouter, createWebHistory } from 'vue-router';
 
-import Vuetify from 'vuetify';
-import 'vuetify/dist/vuetify.min.css';
+import { createVuetify } from 'vuetify';
+import * as components from 'vuetify/components';
+import * as directives from 'vuetify/directives';
+import { aliases, md } from 'vuetify/iconsets/md';
+import 'vuetify/styles';
 import './fonts/material-icons.css';
-Vue.use(Vuetify);
-/*
-Vue.material.registerTheme('default', {
-  primary: 'blue',
-  accent: 'indigo',
-  warn: 'red',
-  background: 'white'
+const vuetify = createVuetify({
+  components,
+  directives,
+  defaults: {
+    VBtn: {
+      style: 'text-transform: uppercase; letter-spacing: 0.0892857143em; font-size: 0.875rem; font-weight: 500;',
+    },
+  },
+  icons: {
+    defaultSet: 'md',
+    aliases,
+    sets: { md },
+  },
+  theme: {
+    defaultTheme: 'light',
+    themes: {
+      light: {
+        colors: {
+          primary: '#1976D2',
+        },
+      },
+    },
+  },
 });
-*/
+app.use(vuetify);
 
 // == I18N ==
 import Banana from 'banana-i18n';
@@ -31,7 +49,7 @@ let req = require.context('../../../messages', false, /\.json$/);
 req.keys().forEach(function(key){
   banana.load(req(key), key.replace(/\.[^/.]+$/, '').slice(2));
 });
-Vue.mixin({
+app.mixin({
   methods: {
     msg(...args) {
       return banana.i18n(...args);
@@ -56,19 +74,14 @@ const routes = [
   { path: '/', component: Index },
   { path: '/result/:taskName/:taskId', component: Result },
   { path: '/result.php', component: LegacyBridge },
-  { path: '*', component: PageNotFound }
+  { path: '/:pathMatch(.*)*', component: PageNotFound }
 ];
 
-const router = new VueRouter({
+const router = createRouter({
+  history: createWebHistory(staticConfig.publicPath),
   routes: routes,
-  mode: 'history',
-  base: staticConfig.publicPath
 });
+app.use(router);
 
-window.app = new Vue({
-  el: '#app',
-  vuetify : new Vuetify(),
-  render: h => h(App),
-  router: router
-});
+window.app = app.mount('#app');
 

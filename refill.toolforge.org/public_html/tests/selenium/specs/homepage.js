@@ -20,4 +20,18 @@ describe('Homepage', () => {
 		const runtimeError = await $('#webpack-dev-server-client-overlay');
 		await expect(runtimeError).not.toBeExisting();
 	});
+
+	it('saves preferences', async () => {
+		await browser.url('/?_=' + Date.now());
+		const openButton = await $('#preferences-btn');
+		await openButton.waitForExist();
+		await openButton.click();
+
+		const saveButton = await $('#save-preferences-btn');
+		await saveButton.waitForClickable();
+		await saveButton.click();
+
+		// this is a regression test. the dialog only closes if the preferences were stored without an error
+		await saveButton.waitForDisplayed({ reverse: true });
+	});
 });

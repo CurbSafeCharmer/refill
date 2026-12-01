@@ -4,8 +4,8 @@
     width="800px"
   >
     <v-card v-if="dialog">
-      <v-toolbar color="primary" dark>
-        {{ msg('error-details') }}
+      <v-toolbar color="primary">
+        <v-toolbar-title>{{ msg('error-details') }}</v-toolbar-title>
       </v-toolbar>
       <div class="shade">
         {{ msg('error-type-' + errors[id].type) }}
@@ -16,6 +16,7 @@
     </v-card>
   </v-dialog>
 </template>
+
 <script>
 export default {
   props: ['errors'],
@@ -33,6 +34,7 @@ export default {
   },
 };
 </script>
+
 <style lang="scss" scoped>
 .shade {
   background: #ffcdd2;

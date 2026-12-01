@@ -1,12 +1,13 @@
 <template>
-  <v-flex md8 offset-md2 lg6 offset-lg3 align-self-start>
+  <v-col id="main-content" lg="8" offset-lg="2" xl="6" offset-xl="3" align-self="start">
     <v-card>
       <v-card-text>
         {{ msg('legacybridge-submitting') }} {{ error }}
       </v-card-text>
     </v-card>
-  </v-flex>
+  </v-col>
 </template>
+
 <script>
 import Utils from '../Utils';
 
