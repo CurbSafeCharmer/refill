@@ -19,7 +19,6 @@
     "localforage": "^1.10.0",
     "oboe": "^2.1.5",
     "urijs": "^1.19.11",
-    "vue-loader": "^17.4.2",
     "vue-router": "^5.6.0",
     "vue": "^3.5.46",
     "vuetify": "^4.3.5"
@@ -40,6 +39,7 @@
     "sass-loader": "^13.0.0",
     "sass": "^1.52.1",
     "style-loader": "^3.3.1",
+    "vue-loader": "^17.4.2",
     "wait-on": "^7.0.1",
     "webdriverio": "^8.15.0",
     "webpack-cli": "^4.9.2",

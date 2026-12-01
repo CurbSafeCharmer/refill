@@ -76,7 +76,6 @@ webservice restart
 		* localforage - Async browser storage (IndexedDB) wrapper, used for saved preferences.
 		* oboe - Streaming JSON parser for incremental API responses.
 		* urijs - URI parsing and manipulation library.
-		* vue-loader - Webpack loader for Vue single-file components.
 		* vue-router - Client-side page routing for Vue.
 		* vue - The frontend UI framework.
 		* vuetify - Vue component library providing the Material Design UI.
@@ -96,6 +95,7 @@ webservice restart
 		* sass-loader - Webpack loader for Sass/SCSS files.
 		* sass - Sass compiler.
 		* style-loader - Injects CSS into the page at runtime.
+		* vue-loader - Webpack loader for Vue single-file components.
 		* wait-on - Waits for the dev server to be ready before tests run.
 		* webdriverio - Browser automation library used by the tests.
 		* webpack-cli - Command line interface for webpack.
