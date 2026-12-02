@@ -16,7 +16,21 @@ TODO - probably need to ask AI to set up Docker for this repo so we can pin it t
 
 ### How to deploy
 
-TODO - probably need to do the python equivalent of `npm install` and `npm build`
+Copy `refill-api.toolforge.org/scripts/credentials.example.txt` to
+`refill-api.toolforge.org/scripts/credentials.txt` and fill it in. Then run:
+
+```
+cd refill-api.toolforge.org
+node scripts/deploy.js
+```
+
+TODO - probably need to do the python equivalent of `npm install` and `npm build`. and in docker too so we get the python version right.
+
+CURRENT SSH & COPY FILE CODE
+
+TODO - need to run restart.sh
+
+TODO - restart the webserver?
 
 ### How to set up ToolForge from scratch again
 
