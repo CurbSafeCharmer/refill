@@ -1,37 +1,46 @@
+'use strict';
+
+const { defineConfig, globalIgnores } = require( 'eslint/config' );
 const wikimedia = require( 'eslint-config-wikimedia/flat' );
 
-// scripts/ run in Node (the 'server' ruleset); everything else is browser code (the 'client' ruleset).
-const serverFiles = [ 'scripts/**/*.js' ];
-const scope = ( configs, scoped ) => configs.flatMap( ( config ) => {
-	if ( Object.keys( config ).every( ( key ) => key === 'ignores' || key === 'name' ) ) {
-		// Global ignores entry; leave as is
-		return [ config ];
-	}
-	if ( !scoped ) {
-		return [ { ...config, ignores: [ ...( config.ignores || [] ), ...serverFiles ] } ];
-	}
-	// Only JS rules apply to the Node scripts; drop entries meant for other file types (JSON, YAML, etc.)
-	if ( config.files && !config.files.includes( '**/*.js' ) ) {
-		return [];
-	}
-	return [ { ...config, files: serverFiles } ];
-} );
+const rootDirs = {
+	src: [ 'src/**' ],
+	srcJs: [ 'src/**/*.js' ],
+	srcVue: [ 'src/**/*.vue' ],
+	scripts: [ 'scripts/**' ]
+};
 
-module.exports = [
+const universalRules = {
+	'max-len': 'off',
+	'no-console': 'off',
+	'no-undef': 'off'
+};
+
+module.exports = defineConfig( [
+	globalIgnores( [
+		'libs/wdiff.js',
+		'package-lock.json'
+	] ),
+
 	{
-		ignores: [ 'libs/wdiff.js', 'package-lock.json' ]
+		files: rootDirs.src,
+		extends: [ wikimedia( 'client' ) ],
+		rules: {
+			...universalRules
+		}
 	},
-	...scope( wikimedia( 'client' ), false ),
-	...scope( wikimedia( 'server' ), true ),
+
 	{
-		files: [ 'src/**/*.js' ],
+		files: rootDirs.srcJs,
 		languageOptions: {
 			sourceType: 'module'
 		}
 	},
+
 	{
-		files: [ '**/*.vue' ],
+		files: rootDirs.srcVue,
 		rules: {
+			'vue/multi-word-component-names': 'off',
 			// Vuetify and vue-router components are registered globally
 			'vue/no-undef-components': [ 'error', {
 				ignorePatterns: [ '^v-', '^router-' ]
@@ -42,12 +51,12 @@ module.exports = [
 			} ]
 		}
 	},
+
 	{
+		files: rootDirs.scripts,
+		extends: [ wikimedia( 'server' ) ],
 		rules: {
-			'max-len': 'off',
-			'no-console': 'off',
-			'no-undef': 'off',
-			'vue/multi-word-component-names': 'off'
+			...universalRules
 		}
 	}
-];
+] );
