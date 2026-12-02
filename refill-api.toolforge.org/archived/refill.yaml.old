@@ -1,0 +1,119 @@
+apiVersion: extensions/v1beta1
+kind: Deployment
+metadata:
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+  creationTimestamp: 2019-01-10T23:54:31Z
+  generation: 2
+  labels:
+    name: refill-api
+    tools.wmflabs.org/webservice: "true"
+    tools.wmflabs.org/webservice-version: "1"
+  name: refill-api
+  namespace: refill-api
+  resourceVersion: "399588668"
+  selfLink: /apis/extensions/v1beta1/namespaces/refill-api/deployments/refill-api
+  uid: 12e3673f-1533-11e9-a3a9-fa163edef48a
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      name: refill-api
+      tools.wmflabs.org/webservice: "true"
+      tools.wmflabs.org/webservice-version: "1"
+  strategy:
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 1
+    type: RollingUpdate
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        name: refill-api
+        tools.wmflabs.org/webservice: "true"
+        tools.wmflabs.org/webservice-version: "1"
+    spec:
+      containers:
+      - name: celery
+        image: docker-registry.tools.wmflabs.org/toollabs-python-base:latest
+        imagePullPolicy: Always
+        command: ["bash", "-c"]
+        args: ["source $HOME/www/python/venv/bin/activate && cd $HOME/www/python/src && celery --autoscale=100,10 worker"]
+        resources:
+          limits:
+            cpu: "2"
+            memory: 3Gi
+          requests:
+            cpu: "1"
+            memory: 2Gi
+        env:
+          - name: HOME
+            value: /data/project/refill-api
+        volumeMounts:
+        - mountPath: /public/dumps/
+          name: dumps
+        - mountPath: /data/project/
+          name: home
+        - mountPath: /etc/wmcs-project
+          name: wmcs-project
+        - mountPath: /data/scratch/
+          name: scratch
+        terminationMessagePath: /dev/termination-log
+        workingDir: /data/project/refill-api/
+      - command:
+        - /usr/bin/webservice-runner
+        - --type
+        - uwsgi-python
+        - --port
+        - "8000"
+        env:
+        - name: HOME
+          value: /data/project/refill-api/
+        image: docker-registry.tools.wmflabs.org/toollabs-python-web:latest
+        imagePullPolicy: Always
+        name: webservice
+        ports:
+        - containerPort: 8000
+          name: http
+          protocol: TCP
+        resources:
+          limits:
+            cpu: "2"
+            memory: 2Gi
+          requests:
+            cpu: 125m
+            memory: 256Mi
+        terminationMessagePath: /dev/termination-log
+        volumeMounts:
+        - mountPath: /public/dumps/
+          name: dumps
+        - mountPath: /data/project/
+          name: home
+        - mountPath: /etc/wmcs-project
+          name: wmcs-project
+        - mountPath: /data/scratch/
+          name: scratch
+        workingDir: /data/project/refill-api/
+      dnsPolicy: ClusterFirst
+      restartPolicy: Always
+      securityContext: {}
+      terminationGracePeriodSeconds: 30
+      volumes:
+      - hostPath:
+          path: /public/dumps/
+        name: dumps
+      - hostPath:
+          path: /data/project/
+        name: home
+      - hostPath:
+          path: /etc/wmcs-project
+        name: wmcs-project
+      - hostPath:
+          path: /data/scratch/
+        name: scratch
+status:
+  availableReplicas: 1
+  observedGeneration: 2
+  replicas: 1
+  updatedReplicas: 1

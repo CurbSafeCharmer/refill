@@ -1,35 +1,45 @@
+from .parseurl import ParseURL
+from .download import Download
+from .detectdeadlink import DetectDeadLink
+
+from .title import Title
 from .archiveis import ArchiveIs
-from .arxiv import ArXiv
+from .citoid import Citoid
+
 from .badauthors import BadAuthors
 from .baddates import BadDates
-from .citoid import Citoid
-from .detectdeadlink import DetectDeadLink
-from .doi import DOI
-from .download import Download
-from .jstor import JSTOR
-from .ncbi import NCBI
 from .parsespecial import ParseSpecial
-from .parseurl import ParseURL
+
+from .doi import DOI
+from .ncbi import NCBI
+from .jstor import JSTOR
 from .ris import RIS
-from .title import Title
+
+from .arxiv import ArXiv
 
 DefaultChain = [
     ParseURL(),
     Download(),
     DetectDeadLink(),
+
     Title(),
+
     # Archives
-    ArchiveIs(),  # archive.is and friends
+    ArchiveIs(), # archive.is and friends
+
     # Citoid
     Citoid(),
+
     # Data cleaning
     BadAuthors(),
     BadDates(),
     ParseSpecial(),
+
     # RIS providers
     DOI(),
     NCBI(),
     JSTOR(),
     RIS(),
+
     ArXiv(),
 ]

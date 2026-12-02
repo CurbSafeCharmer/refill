@@ -1,0 +1,62 @@
+# PodPresets should take care of volume mounts
+apiVersion: extensions/v1beta1
+kind: Deployment
+metadata:
+  labels:
+    name: refill-api
+    tools.wmflabs.org/webservice: "true"
+    tools.wmflabs.org/webservice-version: "1"
+    toolforge: tool
+  name: refill-api
+  namespace: tool-refill-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      name: refill-api
+      tools.wmflabs.org/webservice: "true"
+      tools.wmflabs.org/webservice-version: "1"
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        name: refill-api
+        tools.wmflabs.org/webservice: "true"
+        tools.wmflabs.org/webservice-version: "1"
+        toolforge: tool
+    spec:
+      containers:
+      - name: celery
+        image: docker-registry.tools.wmflabs.org/toolforge-python34-sssd-base:latest
+        imagePullPolicy: Always
+        command: ["bash", "-c"]
+        args: ["source $HOME/www/python/venv/bin/activate && cd $HOME/www/python/src && celery --autoscale=100,10 worker"]
+        resources:
+          limits:
+            cpu: "2"
+            memory: 3Gi
+          requests:
+            cpu: "1"
+            memory: 2Gi
+        workingDir: /data/project/refill-api/
+      - command:
+        - /usr/bin/webservice-runner
+        - --type
+        - uwsgi-python
+        - --port
+        - "8000"
+        image: docker-registry.tools.wmflabs.org/toolforge-python34-sssd-web:latest
+        imagePullPolicy: Always
+        name: webservice
+        ports:
+        - containerPort: 8000
+          name: http
+          protocol: TCP
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 125m
+            memory: 256Mi
+        workingDir: /data/project/refill-api/

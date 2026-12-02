@@ -1,0 +1,28 @@
+{
+	"@metadata": {
+		"authors": [
+			"Amire80",
+			"Liuxinyu970226",
+			"Robby"
+		]
+	},
+	"appname": "{{Optional|Translate it only if you have a good name that is concise and gives a basic idea of what the tool does in your language.}}",
+	"tagline": "A brief explanation of the tool's purpose. This is displayed below its name on the main page of the tool. Please keep it concise.",
+	"fixwikipage-code": "{{Identical|Code}}",
+	"fixwikipage-fam": "{{Identical|Family}}",
+	"result": "{{Identical|Result}}",
+	"preferences": "Used in the header of the user preferences dialog",
+	"preferences-button": "Label of the button leading to the user preferences dialog",
+	"preferences-addAccessDates": "Label of a user preference toggle. Used in the user preferences dialog.",
+	"preferences-dateFormat": "Label of a user preference drop-down. Used in the user preferences dialog.",
+	"preferences-dateFormatEn": "Label of a user preference drop-down. Used in the user preferences dialog.",
+	"preferences-save": "Label of the button to save user preferences",
+	"state-PENDING": "{{Identical|Pending}}",
+	"state-SUCCESS": "{{Identical|Success}}",
+	"taskinfo-name": "{{Identical|Task}}",
+	"taskinfo-percentage": "{{Identical|Percentage}}",
+	"summary": "The default edit summary. $1 will be replaced by the fixed count, $2 by the skipped count and $3 by a wikilink to the manual page",
+	"toollink": "A wikilink to the documentation page",
+	"yes": "{{Identical|Yes}}",
+	"no": "{{Identical|No}}"
+}

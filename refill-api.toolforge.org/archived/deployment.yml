@@ -1,0 +1,93 @@
+apiVersion: extensions/v1beta1
+kind: Deployment
+metadata:
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+  creationTimestamp: 2018-06-06T21:27:45Z
+  generation: 2
+  labels:
+    name: refill-api
+    tools.wmflabs.org/webservice: "true"
+    tools.wmflabs.org/webservice-version: "1"
+  name: refill-api
+  namespace: refill-api
+  resourceVersion: "398428040"
+  selfLink: /apis/extensions/v1beta1/namespaces/refill-api/deployments/refill-api
+  uid: 7417f2f5-69d0-11e8-bc15-fa163edef48a
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      name: refill-api
+      tools.wmflabs.org/webservice: "true"
+      tools.wmflabs.org/webservice-version: "1"
+  strategy:
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 1
+    type: RollingUpdate
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        name: refill-api
+        tools.wmflabs.org/webservice: "true"
+        tools.wmflabs.org/webservice-version: "1"
+    spec:
+      containers:
+      - command:
+        - /usr/bin/webservice-runner
+        - --type
+        - uwsgi-python
+        - --port
+        - "8000"
+        env:
+        - name: HOME
+          value: /data/project/refill-api/
+        image: docker-registry.tools.wmflabs.org/toollabs-python-web:latest
+        imagePullPolicy: Always
+        name: webservice
+        ports:
+        - containerPort: 8000
+          name: http
+          protocol: TCP
+        resources:
+          limits:
+            cpu: "2"
+            memory: 2Gi
+          requests:
+            cpu: 125m
+            memory: 256Mi
+        terminationMessagePath: /dev/termination-log
+        volumeMounts:
+        - mountPath: /public/dumps/
+          name: dumps
+        - mountPath: /data/project/
+          name: home
+        - mountPath: /etc/wmcs-project
+          name: wmcs-project
+        - mountPath: /data/scratch/
+          name: scratch
+        workingDir: /data/project/refill-api/
+      dnsPolicy: ClusterFirst
+      restartPolicy: Always
+      securityContext: {}
+      terminationGracePeriodSeconds: 30
+      volumes:
+      - hostPath:
+          path: /public/dumps/
+        name: dumps
+      - hostPath:
+          path: /data/project/
+        name: home
+      - hostPath:
+          path: /etc/wmcs-project
+        name: wmcs-project
+      - hostPath:
+          path: /data/scratch/
+        name: scratch
+status:
+  availableReplicas: 1
+  observedGeneration: 2
+  replicas: 1
+  updatedReplicas: 1

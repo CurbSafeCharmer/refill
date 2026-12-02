@@ -1,30 +1,24 @@
-import os
-
-import pywikibot
 from celery import Celery, states
-from celery.exceptions import Ignore
 from celery.utils.log import get_task_logger
+from celery.exceptions import Ignore
 
 from .models import Context
-from .transforms import FillExternal, FillRef, MergeRef
+from .transforms import MergeRef, FillRef, FillExternal
 
-os.environ.setdefault("PYWIKIBOT2_NO_USER_CONFIG", "1")
-os.environ.setdefault("CELERY_CONFIG_MODULE", "celeryconfig")
+import os
+os.environ.setdefault('PYWIKIBOT2_NO_USER_CONFIG', '1')
+os.environ.setdefault('CELERY_CONFIG_MODULE', 'celeryconfig')
 
-logging = get_task_logger("refill2")
-app = Celery("tasks")
-app.config_from_envvar("CELERY_CONFIG_MODULE")
+import mwparserfromhell
+import pywikibot
+
+logging = get_task_logger('refill2')
+app = Celery('tasks')
+app.config_from_envvar('CELERY_CONFIG_MODULE')
 
 
 @app.task(bind=True)
-def fixWikipage(
-    self,
-    page: str,
-    fam: str = "wikipedia",
-    code: str = "en",
-    wikicode: str = False,
-    preferences: dict = {},
-):
+def fixWikipage(self, page: str, fam: str = 'wikipedia', code: str = 'en', wikicode: str = False, preferences: dict = {}):
     site = pywikibot.Site(fam=fam, code=code)
     page = pywikibot.Page(site, page)
 
@@ -54,4 +48,8 @@ def revoke(self):
     raise Ignore()
 
 
-TASK_MAPPING = {"fixWikipage": fixWikipage, "fail": fail, "revoke": revoke}
+TASK_MAPPING = {
+    'fixWikipage': fixWikipage,
+    'fail': fail,
+    'revoke': revoke
+}

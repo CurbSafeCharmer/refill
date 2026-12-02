@@ -1,0 +1,28 @@
+[[source]]
+name = "pypi"
+url = "https://pypi.org/simple"
+verify_ssl = true
+
+[dev-packages]
+
+[packages]
+# FIXME: Dead project
+# https://github.com/noirbizarre/flask-restplus/issues/777
+flask-restplus = "*"
+Werkzeug = "==0.16.1"
+
+celery = "*"
+redis = "*"
+dateparser = "*"
+mwparserfromhell = "*"
+beautifulsoup4 = "*"
+pywikibot = "*"
+requests = "*"
+furl = "*"
+Flask = "*"
+Flask-Cors = "*"
+Babel = "*"
+pymongo = "*"
+
+[requires]
+python_version = "3.8"
