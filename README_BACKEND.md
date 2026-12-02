@@ -51,11 +51,11 @@ The deployment script replaces the tool's unprotected home-directory files,
 including the Python environment. Docker is only needed locally; Toolforge
 starts the uploaded application with its Python 3.7 webservice.
 
-CURRENT SSH & COPY FILE CODE
+TODO - build dependencies using docker automatically (without the user having to manually do it before running the deploy script)
 
-TODO - need to run restart.sh
+TODO - need to run restart.sh, which restarts the celery workers
 
-TODO - restart the webserver?
+TODO - restart the webserver using `webserver restart`
 
 ### How to set up ToolForge from scratch again
 
