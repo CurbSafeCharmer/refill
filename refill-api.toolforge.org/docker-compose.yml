@@ -1,0 +1,10 @@
+services:
+  refill-api:
+    container_name: refill-api
+    image: refill-python37
+    platform: linux/amd64
+    build: .
+    stdin_open: true
+    tty: true
+    volumes:
+      - .:/data/project/refill-api

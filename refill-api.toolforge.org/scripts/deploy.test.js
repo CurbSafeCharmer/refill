@@ -40,6 +40,7 @@ test( 'deployment preserves remote protected paths except tracked local files', 
 	write( local, 'folder with spaces/file.txt', 'spaces' );
 	write( local, '.gitignore', 'ignored.txt\n' );
 	write( local, 'ignored.txt', 'ignored but uploaded' );
+	write( local, 'www/python/venv/bin/celery', '#!/bin/sh\n' );
 	fs.mkdirSync( path.join( local, 'empty directory' ) );
 	write( home, '.kube/tracked', 'old tracked' );
 	write( home, '.kube/keep', 'keep' );
@@ -76,6 +77,10 @@ test( 'deployment preserves remote protected paths except tracked local files', 
 	assert.equal( read( 'untracked.txt' ), 'untracked' );
 	assert.equal( read( 'ignored.txt' ), 'ignored but uploaded' );
 	assert.equal( read( 'folder with spaces/file.txt' ), 'spaces' );
+	assert.equal( read( 'www/python/venv/bin/celery' ), '#!/bin/sh\n' );
+	if ( process.platform !== 'win32' ) {
+		assert.ok( fs.statSync( path.join( home, 'www/python/venv/bin/celery' ) ).mode & 0o111 );
+	}
 	assert.equal( fs.statSync( path.join( home, 'empty directory' ) ).isDirectory(), true );
 	for ( const name of [ '.kube/local-only', 'logs/local-only', '.hidden-old', 'old' ] ) {
 		assert.equal( fs.existsSync( path.join( home, name ) ), false, name );

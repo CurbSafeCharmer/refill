@@ -10,9 +10,32 @@ Kubernetes is used in production to spawn multiple processes: one for the schedu
 
 The Python webservice image uses /www/python/src/app.py as the web entry point, and loads libraries from /www/python/venv/. Unlike a PHP webservice, there is not a 1:1 mapping between files on the server and the URL. [More info.](https://wikitech.wikimedia.org/wiki/Help:Toolforge/Web/Python)
 
-### How to get it running on localhost
+### Build Python dependencies for deployment
 
-TODO - probably need to ask AI to set up Docker for this repo so we can pin it to a specific Python version
+The local Docker image uses the Toolforge Python 3.7 webservice image. The
+repository is mounted at the same path as the tool's production home, so
+Python writes the virtual environment directly to `www/python/venv` and its
+libraries to `www/python/venv/lib/python3.7/site-packages`.
+
+From the repository root, run:
+
+```powershell
+cd refill-api.toolforge.org
+docker compose build refill-api
+docker compose run --rm refill-api bash -c 'set -eu; venv=/data/project/refill-api/www/python/venv; if [ -e "$venv" ]; then echo "Remove or move the existing www/python/venv before rebuilding." >&2; exit 1; fi; python3.7 -m venv --copies "$venv"; rm "$venv/lib64"; "$venv/bin/python" -m pip install -r /data/project/refill-api/www/python/src/requirements.txt; "$venv/bin/python" -m pip check; "$venv/bin/celery" --version'
+```
+
+The requirements file was exported from `Pipfile.lock`, with additional Python
+3.7-only dependency pins matching the production snapshot. The `Pipfile`
+itself specifies Python 3.8, so do not run `pipenv sync` against it for this
+Python 3.7 build. The root `requirements.txt` is an older, different set of
+versions. Preserve the Python 3.7 pins when regenerating the requirements.
+
+The environment uses copied interpreters and omits the redundant `lib64`
+symlink so it can be archived on Windows. The deploy script restores executable
+permissions on its commands after upload. The environment is ignored by Git
+but included in deployment. To rebuild after a successful or failed build,
+first move or remove the existing `www/python/venv`.
 
 ### How to deploy
 
@@ -24,7 +47,9 @@ cd refill-api.toolforge.org
 node scripts/deploy.js
 ```
 
-TODO - probably need to do the python equivalent of `npm install` and `npm build`. and in docker too so we get the python version right.
+The deployment script replaces the tool's unprotected home-directory files,
+including the Python environment. Docker is only needed locally; Toolforge
+starts the uploaded application with its Python 3.7 webservice.
 
 CURRENT SSH & COPY FILE CODE
 

@@ -224,7 +224,14 @@ function createArchive( directory, archivePath ) {
 
 function deploymentCommand() {
 	const exclusions = [ ...protectedDirectories, ...protectedFiles ].map( ( name ) => `! -name "${ name }"` ).join( ' ' );
-	return `cd ~ && [ "$PWD" != / ] && find . -mindepth 1 -maxdepth 1 ${ exclusions } -exec rm -rf -- {} + && tar -xf -`;
+	return [
+		'cd ~',
+		'[ "$PWD" != / ]',
+		`find . -mindepth 1 -maxdepth 1 ${ exclusions } -exec rm -rf -- {} +`,
+		'tar -xf -',
+		// Windows tar loses executable permissions; restore them for virtualenv commands after upload.
+		'if [ -d www/python/venv/bin ]; then find www/python/venv/bin -maxdepth 1 -type f ! -name "activate*" -exec chmod a+x -- {} +; fi'
+	].join( ' && ' );
 }
 
 async function main() {
