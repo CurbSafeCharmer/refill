@@ -46,7 +46,7 @@ app.use( vuetify );
 import Banana from 'banana-i18n';
 const banana = new Banana( 'en' );
 
-const req = require.context( '../../../messages', false, /\.json$/ );
+const req = require.context( '../../messages', false, /\.json$/ );
 req.keys().forEach( ( key ) => {
 	banana.load( req( key ), key.replace( /\.[^/.]+$/, '' ).slice( 2 ) );
 } );

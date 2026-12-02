@@ -19,7 +19,7 @@ jobs:
         node-version: 26.x
 
     - name: Build
-      working-directory: ./refill.toolforge.org/public_html
+      working-directory: ./refill.toolforge.org
       run: |
         npm ci
         npm run lint

@@ -14,7 +14,7 @@ The entire website uses a URL rewrite rule in a .lighttpd.conf config file to re
 
 ```
 nvm use 26
-cd refill.toolforge.org/public_html
+cd refill.toolforge.org
 npm install
 npm run dev
 ```
@@ -25,10 +25,10 @@ You will need to cancel (Ctrl-C) and then re-run `npm run dev` when modifying ce
 
 ### How to deploy
 
-Make sure you've created a /refill.toolforge.org/public_html/scripts/credentials.txt file. Look at credentials.example.txt for the format. Then...
+Make sure you've created a `refill.toolforge.org/scripts/credentials.txt` file. Look at `credentials.example.txt` for the format. Then...
 
 ```
-cd refill.toolforge.org/public_html
+cd refill.toolforge.org
 npm run deploy
 ```
 
@@ -39,7 +39,7 @@ You may need to hard refresh your browser (Ctrl+F5) when visiting the front end 
 Locally...
 
 ```
-cd refill.toolforge.org/public_html
+cd refill.toolforge.org
 npm install
 npm run build
 ```

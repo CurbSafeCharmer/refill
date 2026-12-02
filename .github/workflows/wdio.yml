@@ -18,18 +18,18 @@ jobs:
           node-version: '26'
 
       - name: Install dependencies
-        working-directory: refill.toolforge.org/public_html
+        working-directory: refill.toolforge.org
         run: npm ci
 
       - name: Start dev server
-        working-directory: refill.toolforge.org/public_html
+        working-directory: refill.toolforge.org
         run: |
           npm run dev &
 
       - name: Wait for server
-        working-directory: refill.toolforge.org/public_html
+        working-directory: refill.toolforge.org
         run: npx wait-on http://localhost:8087 -t 30000
 
       - name: Run WebdriverIO tests
-        working-directory: refill.toolforge.org/public_html
+        working-directory: refill.toolforge.org
         run: npm test

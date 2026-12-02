@@ -23,7 +23,7 @@ module.exports = {
 			'libs'
 		],
 		alias: {
-			messages: path.resolve( __dirname, '../../messages' )
+			messages: path.resolve( __dirname, '../messages' )
 		}
 	},
 	module: {

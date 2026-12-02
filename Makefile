@@ -3,7 +3,7 @@ default: start
 .PHONY: setup
 setup:
 	pushd refill-api.toolforge.org/refill/backend/ && pipenv install --dev && cp celeryconfig.example.py celeryconfig.py && popd
-	pushd web/ && npm install && popd
+	pushd refill.toolforge.org/ && npm install && popd
 
 .PHONY: start
 start:
@@ -11,7 +11,7 @@ start:
 
 .PHONY: web
 web:
-	cd web/ && npm run dev
+	cd refill.toolforge.org/ && npm run dev
 
 .PHONY: celery
 celery:
