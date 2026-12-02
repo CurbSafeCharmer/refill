@@ -1,6 +1,0 @@
-.DS_Store
-node_modules/
-dist/
-scripts/credentials.txt
-npm-debug.log
-yarn-error.log

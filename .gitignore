@@ -1,8 +1,10 @@
-# Local Toolforge credentials
+# Credentials
+/refill.toolforge.org/scripts/credentials.txt
 /refill-api.toolforge.org/.elasticsearch.ini
 /refill-api.toolforge.org/replica.my.cnf
 /refill-api.toolforge.org/.toolskube/client.key
 /refill-api.toolforge.org/**/pywikibot.lwp
+/refill-api.toolforge.org/scripts/credentials.txt
 
 # Local Toolforge machine state
 /refill-api.toolforge.org/.kube/
