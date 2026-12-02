@@ -57,6 +57,37 @@ TODO - need to run restart.sh, which restarts the celery workers
 
 TODO - restart the webserver using `webserver restart`
 
+### Isolated novem-test worker
+
+The test tool uses its own password-protected Redis service and the
+`refill-novem-test` queue. These commands are only for `novem-test`; do not
+run them as `refill-api`. As `tools.novem-test`, create Redis once:
+
+```bash
+toolforge envvars create REDIS_PASSWORD
+toolforge jobs run --image tool-containers/redis:latest --command server --continuous --emails none --port 6379 redis
+```
+
+Choose a strong password when prompted and do not share it. After deploying
+the application, select the test Celery configuration and start its worker:
+
+```bash
+toolforge envvars create CELERY_CONFIG_MODULE celeryconfig_novem
+webservice python3.7 restart
+toolforge jobs run --image python3.7 --command '/data/project/novem-test/www/python/venv/bin/python -m celery --workdir /data/project/novem-test/www/python/src --config celeryconfig_novem -A refill.tasks worker -Q refill-novem-test --loglevel=INFO' --continuous --emails none refill-worker
+```
+
+The environment variables and jobs persist between deployments. After a later
+deployment, restart the webservice and worker:
+
+```bash
+webservice python3.7 restart
+toolforge jobs restart refill-worker
+```
+
+Do not run `restart.sh` on the test tool: its Kubernetes configuration targets
+production.
+
 ### How to set up ToolForge from scratch again
 
 - Copy over the folder structure and settings files located in this repo's /refill-api.toolforge.org/ directory.
