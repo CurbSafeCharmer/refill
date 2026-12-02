@@ -71,7 +71,7 @@ module.exports = {
 	devtool: 'eval-source-map',
 	plugins: [
 		new HtmlWebpackPlugin( {
-			template: 'template.html'
+			template: 'src/index.html'
 		} ),
 		new VueLoaderPlugin(),
 		new webpack.DefinePlugin( {
