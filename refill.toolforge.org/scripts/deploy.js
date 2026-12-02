@@ -5,6 +5,7 @@
  *   2. SSH into login.toolforge.org and `become` the tool account
  *   3. Delete everything in ~/public_html/
  *   4. Upload the contents of the local dist/ directory into ~/public_html/
+ *   5. Upload .lighttpd.conf into the tool account's home directory
  *
  * Usage: npm run deploy [-- --skip-build] [-- --dry-run]
  *
@@ -33,6 +34,7 @@ const dryRun = args.has( '--dry-run' );
 
 const frontendDir = path.resolve( __dirname, '..' );
 const distDir = path.join( frontendDir, 'dist' );
+const lighttpdConfigPath = path.join( frontendDir, '.lighttpd.conf' );
 const credentialsPath = path.join( __dirname, 'credentials.txt' );
 
 function fail( message ) {
@@ -200,6 +202,13 @@ function tarDist() {
 	return tar.stdout;
 }
 
+function tarLighttpdConfig() {
+	// Archive the config by basename so it extracts directly into the tool account's home directory.
+	const tar = spawn( 'tar', [ '-C', frontendDir, '-cf', '-', '.lighttpd.conf' ], { stdio: [ 'ignore', 'pipe', 'inherit' ] } );
+	tar.on( 'error', ( e ) => fail( `Could not run tar: ${ e.message }` ) );
+	return tar.stdout;
+}
+
 async function main() {
 	const creds = loadCredentials();
 
@@ -209,9 +218,12 @@ async function main() {
 	if ( !fs.existsSync( path.join( distDir, 'index.html' ) ) ) {
 		fail( `${ distDir } does not contain a build (no index.html). Run without --skip-build.` );
 	}
+	if ( !fs.existsSync( lighttpdConfigPath ) ) {
+		fail( `${ lighttpdConfigPath } does not exist.` );
+	}
 
 	if ( dryRun ) {
-		console.log( `Dry run: would wipe ~/public_html/ for tool "${ creds.TOOLFORGE_TOOL_NAME }" and upload ${ distDir }.` );
+		console.log( `Dry run: would wipe ~/public_html/ for tool "${ creds.TOOLFORGE_TOOL_NAME }", upload ${ distDir }, and upload ${ lighttpdConfigPath } to ~/.` );
 		return;
 	}
 
@@ -234,6 +246,8 @@ async function deploy( creds ) {
 	await remote( creds, 'cd ~/public_html && find . -mindepth 1 -delete' );
 	// Upload the contents of dist/ into public_html.
 	await remote( creds, 'cd ~/public_html && tar -xf -', tarDist() );
+	// Upload .lighttpd.conf into the tool account's home directory.
+	await remote( creds, 'cd ~ && tar -xf -', tarLighttpdConfig() );
 	await remote( creds, 'ls -la ~/public_html' );
 
 	console.log( '\nDeploy complete. Hard refresh (Ctrl+F5) when visiting https://refill.toolforge.org/' );
