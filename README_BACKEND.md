@@ -6,9 +6,9 @@ The "worker": Python code that uses [Celery](https://github.com/celery/celery) a
 
 Kubernetes is used in production to spawn multiple processes: one for the scheduler and one for the worker. See worker-deployment.yml.
 
-### Entry points
+### Architecture
 
-The Python webservice image uses /www/python/src/app.py as the web entry point, and loads libraries from /www/python/venv/. Unlike a PHP webservice, there is not a 1:1 mapping between files on the server and the URL. [More info.](https://wikitech.wikimedia.org/wiki/Help:Toolforge/Web/Python)
+See [README_BACKEND_ARCHITECTURE.md](README_BACKEND_ARCHITECTURE.md)
 
 ### Build Python dependencies for deployment
 
